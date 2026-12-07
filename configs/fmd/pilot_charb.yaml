@@ -1,0 +1,13 @@
+# Mac pilot denoiser on FMD raw -> avg50 (P1 pilot + plumbing). Not an RQ1 run.
+name: fmd_pilot_charb
+runs_dir: runs/fmd_pilot
+deterministic: false
+data:
+  root: recovery/assets/fmd_npy
+  split_file: configs/fmd/fmd_raw_split.json   # official split: test FOV 19, val FOV 18 (prepare_fmd.py)
+  norm: {offset: 0.0, scale: 255.0}             # uint8 storage -> [0,1]
+  data_range: 1.0
+  patch: 128
+model: {width: 16, enc_blocks: [1, 1, 2], mid_blocks: 2, dec_blocks: [1, 1, 1], upscale: 1}
+loss: {terms: [charb], curriculum: false}
+train: {epochs: 6, batch: 16, lr: 1.0e-3, wd: 0.0, clip: 1.0, eval_every: 3, workers: 2, device: mps}

@@ -4,7 +4,7 @@
 All-in-one restoration models remove noise, blur, rain, haze and low light with one network. Since 2022 they have improved quickly: AirNet, PromptIR, AdaIR, MoCE-IR, and in 2025–2026 DFPIR, DACG-IR, EvoIR and UnSCAR. Almost all of them are trained and tested on natural photos.
 
 Scientific and industrial images are different:
-- **Noise follows the instrument.** Fluorescence and camera sensors give signal-dependent Poisson-Gaussian noise. Electron microscopes can give noise whose spread grows almost in proportion to the signal. A photo-trained model has never seen the second kind.
+- **Noise follows the instrument.** Fluorescence and camera sensors give signal-dependent Poisson-Gaussian noise (Foi et al., 2008). Scanning electron microscopes add shot noise plus scan-line stripes, drift and charging, which depend on detector, voltage, dwell time and sample (Goldstein et al., *Scanning Electron Microscopy and X-Ray Microanalysis*, 2018). Photo-trained models see none of the SEM effects in training.
 - **Detail is evidence.** In a micrograph, an invented edge is a wrong measurement, not a pleasant texture.
 - **Clean targets are rare.** Paired data comes from averaging many frames of a static scene, from simulation, or not at all.
 

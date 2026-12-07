@@ -125,6 +125,12 @@ setting (label: inference from the three tables above).
   Cross-domain rows are remote sensing (PhyDAE, TGPNet, LLaRS) and medical (AMIR, DiffCode); no
   microscopy/electron-microscopy all-in-one paper was included — MAGNET (bioRxiv) was found in search
   but its page returned HTTP 403 on fetch, so it was left out per the verification rule.
+- MAGNET, abstract only (read 2026-12-07 via api.biorxiv.org; the full text is still blocked by a bot check):
+  Ma, Zhou, Zhu, Yi, Zhou, Liu, Fei (Huazhong Univ. of Science and Technology), bioRxiv 10.64898/2025.12.23.696141, posted 2025-12-25.
+  - Covers 5 light-microscopy modalities (structured illumination, confocal, light-sheet, wide-field, two-photon) and 8 tasks, 2D and 3D.
+  - Conditioning is a "task-aware, prompt-guided feature enhancement module"; the form of the prompt is not stated in the abstract.
+  - The abstract mentions no electron microscopy, natural photos, noise model, data-consistency term or uncertainty output. Params, data size and code release are not stated there either.
+  - Its absence from the abstract does not prove absence from the paper; the full text is unread.
 - "unverified" cells: params and/or headline PSNR are marked unverified wherever the arXiv abstract page
   did not contain them and no table was fetched (UniRes, UniLDiff, RestoreVAR, UnSCAR, OneRestore,
   CWP-Net, FoundIR, DiffCode, AMIR results, etc.).

@@ -3,15 +3,15 @@
 
 For 2× super-resolution a network can upsample first and process at the output size, or process at the input size and upsample at the end. The second costs about 4× less per layer at the same width, because the feature maps have a quarter of the pixels.
 
-We measured candidate backbones on one 1×128×128 input → 256×256 output (params counted, MACs from PyTorch FlopCounterMode with FFT ops not counted, forward latency per image at batch 4 on an Apple M3 GPU through MPS):
+Candidate backbones on one 1×128×128 input → 256×256 output. MACs come from PyTorch FlopCounterMode, with FFT ops not counted. Reproduce with `python -I scripts/profile_models.py`:
 
-| Model | Params | GMAC | ms / image |
-|---|---|---|---|
-| Axiom FlagshipNet | 12.42 M | 18.04 | 110 |
-| NAFNet U-Net, upsample first, width 32 | 1.52 M | 4.62 | 39 |
-| Z-LR, width 32 (process at 128², PixelShuffle at the end) | 2.70 M | 2.11 | 16 |
-| Z-LR, width 16 | 0.39 M | 0.31 | 8 |
+| Model | Params | GMAC |
+|---|---|---|
+| Axiom FlagshipNet | 12.42 M | 18.04 |
+| NAFNet U-Net, upsample first, width 32 | 1.52 M | 4.62 |
+| Z-LR, width 32 (process at 128², PixelShuffle at the end) | 2.70 M | 2.11 |
+| Z-LR, width 16 | 0.39 M | 0.31 |
 
-These are cost numbers only. They say nothing about restoration quality until the models are trained on the same data with the same recipe, which is the next step. Latency on a laptop GPU through MPS is a rough guide; workstation numbers will follow.
+These are cost numbers only. They say nothing about restoration quality until the models are trained on the same data with the same recipe, which is the next step. MACs are not latency: memory traffic, FFTs and kernel launches matter too. Measured latency will be added with its script once it is taken on an otherwise idle GPU.
 
-Code: `src/zivo/arch/z_lr.py`. Measurement settings are in this article; the profiling script will be added to the repo.
+Code: `src/zivo/arch/z_lr.py`, `scripts/profile_models.py`.
